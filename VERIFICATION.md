@@ -7,10 +7,12 @@
 | Check | Environment | Result |
 | --- | --- | --- |
 | `.33` Power interruption and recovery | Physical ThinkEdge SE100 | Registered 30 workflow files totalling 100 MiB and 100 case originals. The device lost power after 50 confirmed decisions. After restart, the approval and all 130 originals reopened. The final record contained 100 decisions with 100 unique receipt IDs. [Result JSON](verification/se100.33-power-cut.json) |
-| `.39` On-device AI, dictation and Help | Physical ThinkEdge SE100 | OpenVINO completed the passage lookup in 40.063 seconds and both citations matched the stored procedure. Japanese and English dictation and Help passed their checks. |
+| `.39` On-device AI, dictation and Help | Physical ThinkEdge SE100 | OpenVINO completed the passage lookup in 40.063 seconds and both citations matched the stored procedure. Japanese and English dictation and Help passed their checks. [Device output excerpt](verification/se100.39-device-summary.json) |
 | `.40` Upgrade and comparison | Local rehearsal using actual OpenVINO and Whisper, with simulated service management and socket transport | Verified four decisions before and after approval, 19 originals, release of a held claim after a payment statement, and correction of a claim changed to ¥18,601. Reopened an existing workspace and approval, and recovered the previous version after a model timeout. |
 
 The `.40` updater runs the [device acceptance check](device_acceptance.py) against the running service. It verifies the running build, local model citations, Japanese and English dictation, the four decisions and Help. [Update steps](README-SE100-Application-EN.md#update-an-existing-installation)
+
+A [fresh source installation report](verification/se100.40-local-checkout.json) identifies the build, decisions and exact policy citations. The test ran OpenVINO and Whisper on a Linux development CPU and reached the application over HTTP loopback.
 
 <a id="physical-device"></a>
 
@@ -45,7 +47,15 @@ Free-text extraction exercised the actual OpenVINO model. The recording test use
 
 ## Reproduce the checks
 
-On the running SE100, use SSH to enter the installed directory containing `VERSION` and `verify-se100.sh`. The first command checks the two questions above and prints `SE100_LIVE_COMPARISON=PASS`. The second runs the complete suite, including those questions, and needs the locally installed models and media dependencies. [Installation guide](README-SE100-Application-EN.md)
+On the running SE100, use SSH to enter the installed directory containing `VERSION` and `verify-se100.sh`. The regression suite requires the locally installed models and media dependencies. [Installation guide](README-SE100-Application-EN.md)
+
+To verify the four travel claims, local inference, dictation and Help on `.40`, run this command in the installed directory. Compare the returned `version` and `code_hash` with the published release.
+
+```bash
+python3 device_acceptance.py . /run/jt-se100-workspace/jt.sock
+```
+
+For the recorded comparison and the earlier regression suite, run:
 
 ```bash
 python3 verify-serving-comparison.py
@@ -58,7 +68,8 @@ The [expense comparison](screenshots/approved-comparison-en.jpg) and [resumed or
 
 | Item | Identifier |
 | --- | --- |
-| Running `CODE_HASH` | `33a1218ecd507900eb2521f810d8e82a35ec3d88fd9e60bc36a65f659720a945` |
+| [.40 code identifier](CODE_HASH) | `91f76a01f67ad11ec7046c8835caa723caa19ca23fa5eeee8b01c591b9d6efa8` |
+| `CODE_HASH` recorded on the `.20` device | `33a1218ecd507900eb2521f810d8e82a35ec3d88fd9e60bc36a65f659720a945` |
 | Original `.20` application ZIP SHA-256 | `121d0c9013e36c6fad7c59483385aa24bbfb7c0aadead47d7397aab41b8aa58b` |
 | Original `.20` update ZIP SHA-256 | `7c296ba6b494e0160ca0a176ead1fcf97755393ca0f841f34d40249d7eb02bc4` |
 

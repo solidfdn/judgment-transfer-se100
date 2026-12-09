@@ -2,7 +2,7 @@
 
 [日本語](ARCHITECTURE_ja.md) · [English guide](README_en.md) · [Verification](VERIFICATION.md)
 
-**Judgment Transfer `1.0.98-se100.33`.** The SE100 CPU processes originals and proposes decision conditions with evidence. Once a reviewer confirms the case facts and a responsible person approves a version of the conditions, the JT rule engine determines the next action or places the case on hold.
+**Judgment Transfer `1.0.98-se100.40`.** The SE100 CPU processes originals and proposes decision conditions with evidence. Once a reviewer confirms the case facts and a responsible person approves a version of the conditions, the JT rule engine determines the next action or places the case on hold.
 
 ## Deployment and network path
 
@@ -46,6 +46,13 @@ JT samples frames every three seconds and checks for scene changes four times pe
 1. **Prepare candidates.** When labels and values can be read directly from the source, JT uses that text. For language-model tasks, OpenVINO GenAI runs Qwen2.5-7B-Instruct INT4 on the CPU and requests structured output. JT checks its structure and resolves references against the source version and location. Vision-generated descriptions are identified as interpretations of the image. [Reading adapter](app/adapters/local_ov.py) · [Evidence resolution](app/adapters/source_locations.py)
 2. **Confirm facts and approve conditions.** A case can include up to ten originals. When values disagree, the reviewer can inspect both originals. When a procedure and a recording call for different actions under the same condition, JT blocks the automatic draft so a person can select the condition to apply. Approval is tied to the particular proposal and source versions. [Case confirmation](app/case_intake.py) · [Approval](app/responsible_approval.py) · [Source-conflict test](verify-source-conflict.py)
 3. **Apply the approved version.** The engine evaluates approved conditions in priority order using confirmed facts and the starting state. An unknown at the priority being evaluated or conflicting actions at that priority sends the case to review. JT records the decision, matched rules and supporting evidence. This stage makes zero model calls. [Approved execution](app/approved_execution.py) · [Condition evaluation](app/core/models.py)
+
+### How the travel demo selects a policy line
+
+1. OpenVINO reads the two hotel folios and returns the employee card payment amount and settlement status for each. A missing amount is represented as null.
+2. JT checks those values against the original lines and the confirmed case facts, then applies the original procedure. It returns policy line 6 for Rei Noboru (JP-002) and line 4 for Ei Ai (JP-003), with the quotation and source version. [Verification and line selection](app/domestic_question.py) · [Rule evaluation](app/domestic_expense.py)
+
+For dictation, Whisper Base (whisper.cpp) transcribes the operator’s speech. The operator reviews the text before submitting the explanation. [Dictation implementation](app/local_voice.py)
 
 ## Storage and comparison
 

@@ -7,10 +7,12 @@
 | 対象 | 試した環境 | 確認した結果 |
 | --- | --- | --- |
 | `.33` 電源断と復旧 | ThinkEdge SE100実機 | 業務資料30点・100 MiB、案件原本100点を登録。50件の判定確定後に電源を切り、再起動後に原本130点と承認記録を開き直しました。最終的に100件の判定と重複のない100件の受付番号を確認しました。 [検証結果JSON](verification/se100.33-power-cut.json) |
-| `.39` 機内AI・音声・ヘルプ | ThinkEdge SE100実機 | OpenVINOの処理を40.063秒で完了し、2件の宿泊明細に対応する手順書の引用が原文と一致しました。日英音声とヘルプも検証に合格しました。 |
+| `.39` 機内AI・音声・ヘルプ | ThinkEdge SE100実機 | OpenVINOの処理を40.063秒で完了し、2件の宿泊明細に対応する手順書の引用が原文と一致しました。日英音声とヘルプも検証に合格しました。 [実機ログの抜粋](verification/se100.39-device-summary.json) |
 | `.40` 更新と比較 | ローカル検証環境。サービス管理とソケット接続を代替し、OpenVINOとWhisperは実行 | 4件の承認前後の判定、19点の原本、追加の支払明細による保留解除、18,601円に変更した申請の差し戻しを確認しました。既存業務と承認を開き直し、機内AIのタイムアウト時の更新前への復元も確認しました。 |
 
 `.40` の実機更新時は [合否判定スクリプト](device_acceptance.py) を実行します。稼働中の版とコード識別値、機内AIによる原文照合、日英音声入力、各判定と根拠、ヘルプを確認します。[更新手順](README-SE100-Application-JA.md#既存環境の更新)
+
+公開ソースを新規配置して再検証した際の[版・コード識別値・判定・引用の記録](verification/se100.40-local-checkout.json)も掲載しています。実行環境はLinux開発機で、OpenVINOとWhisperを実行し、HTTPループバックでサービスを確認しました。
 
 <a id="physical-device"></a>
 
@@ -45,7 +47,15 @@ JTを導入する前に、同じSE100でOpenVINO GenAIの `LLMPipeline` とQwen2
 
 ## 同じ確認を行うには
 
-稼働中のSE100にSSHでログインし、`VERSION` と `verify-se100.sh` がある配置先で実行します。最初のコマンドは上記2問を実行し、`SE100_LIVE_COMPARISON=PASS` を表示します。2番目はその確認を含む一式で、ローカルのモデルと画像・録画用の依存関係が必要です。[導入ガイド](README-SE100-Application-JA.md)
+稼働中のSE100にSSHでログインし、`VERSION` と `verify-se100.sh` がある配置先で実行します。一式を実行する場合は、ローカルのモデルと画像・録画用の依存関係も用意します。[導入ガイド](README-SE100-Application-JA.md)
+
+現在の `.40` で国内出張4件・機内AI・日英音声・ヘルプを再検証するには、同じ配置先で次を実行します。結果の `version` と `code_hash` を公開版と照合できます。
+
+```bash
+python3 device_acceptance.py . /run/jt-se100-workspace/jt.sock
+```
+
+保存記録の照会と従来の検証一式は次の2本です。
 
 ```bash
 python3 verify-serving-comparison.py
@@ -58,7 +68,8 @@ bash verify-se100.sh
 
 | 対象 | 識別値 |
 | --- | --- |
-| 稼働中の `CODE_HASH` | `33a1218ecd507900eb2521f810d8e82a35ec3d88fd9e60bc36a65f659720a945` |
+| [.40 のコード識別値](CODE_HASH) | `91f76a01f67ad11ec7046c8835caa723caa19ca23fa5eeee8b01c591b9d6efa8` |
+| `.20` 実機検証時の `CODE_HASH` | `33a1218ecd507900eb2521f810d8e82a35ec3d88fd9e60bc36a65f659720a945` |
 | 配布時の `.20` アプリケーションZIPのSHA-256 | `121d0c9013e36c6fad7c59483385aa24bbfb7c0aadead47d7397aab41b8aa58b` |
 | 配布時の `.20` 更新ZIPのSHA-256 | `7c296ba6b494e0160ca0a176ead1fcf97755393ca0f841f34d40249d7eb02bc4` |
 

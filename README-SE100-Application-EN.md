@@ -37,7 +37,7 @@ For optional visual descriptions, also run the following on the staging machine.
   --revision 48494b1aceaf169fc276b912baa876aa0e43e535 --local-dir models/qwen25-vl-media
 ```
 
-For dictation, prepare the Whisper Base model and the pinned voice wheels on the same staging machine. The preparation script checks each required file against `APP.sha256`.
+Dictation and the .40 acceptance check require Whisper Base and the pinned voice wheels. Prepare both on the same staging machine. The preparation script checks each required file against `APP.sha256`.
 
 ```bash
 "$prep/venv/bin/python" -m pip download --no-deps --only-binary=:all: --require-hashes \

@@ -1,0 +1,69 @@
+{
+  "evidence": "Fresh installation of the public source, verified in a local Linux development environment.",
+  "environment": {
+    "model_inference": "OpenVINO on CPU with the local Qwen2.5-7B INT4 model",
+    "dictation": "Whisper Base on local CPU",
+    "service_transport": "HTTP loopback",
+    "physical_se100": false,
+    "systemd_boot_or_power_cycle_exercised": false
+  },
+  "voice": {
+    "status": "PASS",
+    "language_seconds": {
+      "ja": 2.08,
+      "en": 1.17
+    }
+  },
+  "help": "PASS",
+  "outcome": "SE100_JP_TRAVEL_SHOWCASE_PASS",
+  "version": "1.0.98-se100.40",
+  "code_hash": "91f76a01f67ad11ec7046c8835caa723caa19ca23fa5eeee8b01c591b9d6efa8",
+  "checked_at": "2026-12-09T08:39:04+00:00",
+  "cases": 4,
+  "people": {
+    "JP-001": "引 輝美",
+    "JP-002": "麗 登",
+    "JP-003": "永 愛",
+    "JP-004": "真紅 瑛士"
+  },
+  "changed_cases": [
+    "JP-002"
+  ],
+  "statement_resolved_hold": true,
+  "application": "PASS",
+  "baseline_originals": 18,
+  "verified_archive_documents": 19,
+  "personal_receipt_yen": 18600,
+  "edited_claim_yen": 18601,
+  "approval_reopened": true,
+  "changed_claim_returned": true,
+  "regular_workspaces_unchanged": true,
+  "live_model": {
+    "status": "PASS",
+    "method": "local_openvino",
+    "model": "OpenVINO Qwen2.5-7B INT4 (CPU)",
+    "elapsed_ms": 23424,
+    "passages": [
+      {
+        "case_id": "JP-002",
+        "name": "麗 登",
+        "source": {
+          "document_id": "policy",
+          "line": 6,
+          "quote": "上記を確認したうえで領収書が会社宛てでない場合は、経費担当者に確認を依頼する。",
+          "version_hash": "376bca8deb086b5270108c7b14fa942bce1fd1eae61ab4f940c685f7727f6a2a"
+        }
+      },
+      {
+        "case_id": "JP-003",
+        "name": "永 愛",
+        "source": {
+          "document_id": "policy",
+          "line": 4,
+          "quote": "宛名にかかわらず、宿泊の精算明細で申請者自身の支払いと決済完了、本人が支払った金額を確認する。いずれかを確認できなければ支払明細の追加を依頼する。",
+          "version_hash": "376bca8deb086b5270108c7b14fa942bce1fd1eae61ab4f940c685f7727f6a2a"
+        }
+      }
+    ]
+  }
+}

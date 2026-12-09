@@ -12,7 +12,7 @@ Open the four-claim travel expense demo from the Japanese home page. Two receipt
 
 ![SE100 .40 compares two hotel folios with the same total and different employee-payment evidence](screenshots/domestic-payment-comparison-ja.png)
 
-Local OpenVINO inference reads the two folios and provides applicable policy citations. The workspace explanation field and Ask JT accept Japanese and English dictation. The SE100 transcribes each recording and displays the editable text. [Example materials](app/fixtures/domestic_expense/) · [Help and dictation](README-SE100-Workspace-EN.md#help-and-dictation) · [Verification](VERIFICATION.md)
+OpenVINO reads the employee card payment amount and settlement status on both folios. JT verifies those values against the originals, applies the procedure and displays the matching policy line. The workspace explanation field and Ask JT accept Japanese and English dictation. The SE100 transcribes each recording and displays the editable text. [Example materials](app/fixtures/domestic_expense/) · [Help and dictation](README-SE100-Workspace-EN.md#help-and-dictation) · [Verification](VERIFICATION.md)
 
 ### Saved comparison
 
@@ -24,7 +24,7 @@ The workspace can answer why Sam’s claim was held and how much he claimed, wit
 
 ## Review a new case against its originals
 
-In the meeting-room key return example, one document records zero minutes to acknowledgement and a second records eight. JT shows both originals for the reviewer to reconcile. The working case name and entered values are saved on the SE100 and can be reopened in the same browser. A case accepts up to five originals. [Operator guide](README-SE100-Workspace-EN.md)
+In the meeting-room key return example, one document records zero minutes to acknowledgement and a second records eight. JT shows both originals for the reviewer to reconcile. The working case name and entered values are saved on the SE100 and can be reopened in the same browser. A case accepts up to ten originals. [Operator guide](README-SE100-Workspace-EN.md)
 
 ![A resumed key-return case shows its saved entries and references for the conflicting elapsed times of zero and eight minutes](screenshots/case-review-resumed-en.jpg)
 

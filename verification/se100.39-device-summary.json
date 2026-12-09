@@ -1,0 +1,32 @@
+{
+  "evidence": "Selected fields from the physical ThinkEdge SE100 acceptance output.",
+  "checked_at": "2026-12-08T13:58:25+00:00",
+  "version": "1.0.98-se100.39",
+  "code_hash": "83020e91d5a31cd18509af2335125e97e9080c387c475139c78060052c135f47",
+  "outcome": "SE100_JP_TRAVEL_SHOWCASE_PASS",
+  "live_model": {
+    "status": "PASS",
+    "method": "local_openvino",
+    "model": "OpenVINO Qwen2.5-7B INT4 (CPU)",
+    "elapsed_ms": 40063,
+    "policy_lines": {
+      "JP-002": 6,
+      "JP-003": 4
+    }
+  },
+  "voice": {
+    "status": "PASS",
+    "language_seconds": {
+      "ja": 2.3,
+      "en": 1.93
+    }
+  },
+  "help": "PASS",
+  "cases": 4,
+  "changed_cases": [
+    "JP-002"
+  ],
+  "verified_archive_documents": 19,
+  "approval_reopened": true,
+  "changed_claim_returned": true
+}

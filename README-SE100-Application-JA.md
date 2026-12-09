@@ -37,7 +37,7 @@ python3.12 -m venv "$prep/venv"
   --revision 48494b1aceaf169fc276b912baa876aa0e43e535 --local-dir models/qwen25-vl-media
 ```
 
-音声入力を使う場合は、同じ準備機でWhisper Baseと配布版のライブラリを用意します。準備スクリプトが `APP.sha256` に記録されたファイルを照合します。
+音声入力と .40 の受入検証には、Whisper Baseと配布版の音声ライブラリが必要です。同じ準備機で用意します。準備スクリプトが `APP.sha256` に記録されたファイルを照合します。
 
 ```bash
 "$prep/venv/bin/python" -m pip download --no-deps --only-binary=:all: --require-hashes \
