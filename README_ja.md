@@ -1,6 +1,6 @@
 # Judgment Transfer｜Lenovo ThinkEdge SE100版
 
-[English](README_en.md) · [構成図と実装](ARCHITECTURE_ja.md) · [導入ガイド](README-SE100-Application-JA.md) · [取扱説明書](README-SE100-Workspace-JA.md) · [検証結果](VERIFICATION_ja.md)
+[English](README_en.md) · [構成図と実装](ARCHITECTURE_ja.md) · [導入ガイド](README-SE100-Application-JA.md) · [取扱説明書](README-SE100-Workspace-JA.md) · [検証結果](VERIFICATION_ja.md) · [開発者向けQ&A](FAQ_ja.md)
 
 **`1.0.98-se100.40`　SOLIFAN　Ubuntu Server 24.04 LTS（x86-64）・Python 3.12**
 
